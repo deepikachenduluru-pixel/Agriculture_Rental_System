@@ -1,0 +1,41 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Rental Records</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+  </head>
+  <body>
+    <div class="container">
+      <a href="/logout" class="logout-btn" onclick="return confirmLogout();"
+        >Logout</a
+      >
+      <h2>Rental Records</h2>
+      <table>
+        <tr>
+          <th>ID</th>
+          <th>Customer</th>
+          <th>Equipment</th>
+          <th>Days</th>
+          <th>Total</th>
+          <th>Date</th>
+        </tr>
+        {% for row in data %}
+        <tr>
+          <td>{{ row[0] }}</td>
+          <td>{{ row[1] }}</td>
+          <td>{{ row[2] }}</td>
+          <td>{{ row[3] }}</td>
+          <td>{{ row[4] }}</td>
+          <td>{{ row[5] }}</td>
+        </tr>
+        {% endfor %}
+      </table>
+      <br />
+      <a href="/dashboard"><button>Back to Admin Dashboard</button></a>
+    </div>
+  </body>
+</html>

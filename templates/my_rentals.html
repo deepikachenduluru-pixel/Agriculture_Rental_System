@@ -1,0 +1,48 @@
+<!doctype html>
+<html>
+  <head>
+    <title>My Rentals</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+  </head>
+  <body>
+    <div class="container">
+      <a href="/logout" class="logout-btn" onclick="return confirmLogout();"
+        >Logout</a
+      >
+      <h2>My Rentals</h2>
+
+      {% if data %}
+      <table>
+        <tr>
+          <th>Equipment</th>
+          <th>Days</th>
+          <th>Total Cost</th>
+          <th>Rent Date</th>
+        </tr>
+
+        {% for row in data %}
+        <tr>
+          <td>{{ row[2] }}</td>
+          <td>{{ row[3] }}</td>
+          <td>₹{{ row[4] }}</td>
+          <td>{{ row[5] }}</td>
+        </tr>
+        {% endfor %}
+      </table>
+      {% else %}
+      <p>No rentals found</p>
+      {% endif %}
+
+      <br /><br />
+      <!-- ✅ Back to Dashboard (Role Based) -->
+      {% if session.get('role') == 'admin' %}
+      <a href="/dashboard"><button>Back to Dashboard</button></a>
+      {% elif session.get('role') == 'user' %}
+      <a href="/user_dashboard"><button>Back to Dashboard</button></a>
+      {% endif %}
+    </div>
+  </body>
+</html>

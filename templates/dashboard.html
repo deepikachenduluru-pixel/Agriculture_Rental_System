@@ -1,0 +1,27 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Dashboard</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+  </head>
+  <body>
+    <div class="container">
+      <a href="/logout" class="logout-btn" onclick="return confirmLogout();"
+        >Logout</a
+      >
+      <h2>Welcome to Agriculture Equipment Rental System</h2>
+      <h4>This is the Admin Dashboard!</h4>
+      <p>
+        As an administrator, you can add new equipment, view available
+        resources, and manage rental records efficiently.
+      </p>
+      <a href="/add"><button>Add Equipment</button></a><br /><br />
+      <a href="/view"><button>View Equipment</button></a><br /><br />
+      <a href="/rentals"><button>Rental Records</button></a><br /><br />
+    </div>
+  </body>
+</html>

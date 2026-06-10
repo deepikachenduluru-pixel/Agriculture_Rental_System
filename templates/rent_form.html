@@ -1,0 +1,29 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Rent Equipment</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+  </head>
+  <body>
+    <div class="container">
+      <h2>Rent Equipment</h2>
+
+      <form method="POST">
+        <input
+          type="number"
+          name="days"
+          placeholder="Enter number of days"
+          required
+        /><br />
+
+        <button type="submit">Confirm Rent</button>
+      </form>
+
+      <br />
+      <a href="/view">Cancel</a>
+    </div>
+  </body>
+</html>

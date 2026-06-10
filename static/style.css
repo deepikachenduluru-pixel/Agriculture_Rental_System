@@ -1,0 +1,137 @@
+/* 🌿 BODY BACKGROUND (Soft Gradient) */
+body {
+  margin: 0;
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: linear-gradient(135deg, #e8f5e9, #f0f4f8);
+}
+
+/* 📦 CONTAINER (Glass Card Look) */
+.container {
+  width: 70%;
+  margin: 50px auto;
+  background: #ffffff;
+  padding: 35px;
+  border-radius: 15px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+  position: relative;
+  text-align: center;
+  border: 1px solid #e0e0e0;
+}
+
+/* 🏷 HEADINGS */
+h2 {
+  color: #2e7d32;
+  margin-bottom: 15px;
+  font-weight: 600;
+}
+
+h3 {
+  color: #388e3c;
+  margin-top: 20px;
+}
+
+h4 {
+  color: #666;
+  margin-top: 20px;
+}
+
+/* 📄 TEXT */
+p {
+  color: #666;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* 🔘 BUTTONS (Smooth + Modern) */
+button {
+  background: linear-gradient(to right, #43a047, #2e7d32);
+  color: white;
+  padding: 10px 18px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: all 0.3s ease;
+}
+
+button:hover {
+  background: linear-gradient(to right, #2e7d32, #1b5e20);
+  transform: translateY(-2px);
+}
+
+/* 🚪 LOGOUT BUTTON */
+.logout-btn {
+  position: absolute;
+  top: 20px;
+  right: 25px;
+  background-color: #e53935;
+  padding: 6px 12px;
+  border-radius: 6px;
+  color: white;
+  text-decoration: none;
+  font-size: 13px;
+}
+
+.logout-btn:hover {
+  background-color: #c62828;
+}
+
+/* 📊 TABLE (SOFT PROFESSIONAL LOOK) */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #fafafa;
+}
+
+/* HEADER */
+th {
+  background: linear-gradient(to right, #43a047, #2e7d32);
+  color: white;
+  padding: 12px;
+  font-size: 14px;
+}
+
+/* CELLS */
+td {
+  padding: 10px;
+  border-bottom: 1px solid #e0e0e0;
+  font-size: 14px;
+}
+
+/* ALTERNATE ROWS */
+tr:nth-child(even) {
+  background-color: #f4f9f4;
+}
+
+/* HOVER EFFECT */
+tr:hover {
+  background-color: #e8f5e9;
+  transition: 0.2s;
+}
+
+/* 🖼 IMAGES */
+img {
+  border-radius: 8px;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
+}
+
+/* 🧾 INPUT FIELDS */
+input {
+  padding: 10px;
+  width: 100%;
+  margin: 10px 0;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  background-color: #fafafa;
+  transition: all 0.3s;
+}
+
+input:focus {
+  border-color: #2e7d32;
+  background-color: #fff;
+  outline: none;
+  box-shadow: 0 0 6px rgba(46, 125, 50, 0.3);
+}

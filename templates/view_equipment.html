@@ -1,0 +1,76 @@
+<!doctype html>
+<html>
+  <head>
+    <title>View Equipment</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+  </head>
+  <body>
+    <div class="container">
+      <a href="/logout" class="logout-btn" onclick="return confirmLogout();"
+        >Logout</a
+      >
+      <h2>Equipment List</h2>
+
+      <table>
+        <tr>
+          <th>ID</th>
+          <th>Image</th>
+          <th>Name</th>
+          <th>Category</th>
+          <th>Rent Cost</th>
+          <th>Status</th>
+          <th>Action</th>
+        </tr>
+
+        {% for row in data %}
+        <tr>
+          <td>{{ row[0] }}</td>
+
+          <td>
+            <img
+              src="{{ url_for('static', filename='images/' + row[1]|lower + '.png') }}"
+              width="80"
+            />
+          </td>
+
+          <td>{{ row[1] }}</td>
+          <td>{{ row[2] }}</td>
+          <td>{{ row[3] }}</td>
+          <!-- Rent Cost -->
+          <td>{{ row[4] }}</td>
+          <!-- Status -->
+
+          <td>
+            {% if session.get('role') == 'user' %} {% if row[4] == 'Available'
+            %}
+            <a href="/rent_form/{{ row[0] }}" class="btn-buy">Rent</a>
+
+            {% elif row[4] == 'Rented' %}
+            <span style="color: orange">Rented</span>
+
+            {% endif %} {% elif session.get('role') == 'admin' %}
+
+            <a href="/delete/{{ row[0] }}" style="color: red">Delete</a>
+
+            {% endif %}
+          </td>
+        </tr>
+        {% endfor %}
+      </table>
+      <br />
+      <!-- ✅ Back to Dashboard (Role Based) -->
+
+      {% if session.get('role') == 'admin' %}
+      <a href="/dashboard"><button>Back to Admin Dashboard</button></a>
+      {% elif session.get('role') == 'user' %}
+      <a href="/user_dashboard"><button>Back to User Dashboard</button></a>
+      {% endif %}
+
+      <br />
+    </div>
+  </body>
+</html>

@@ -1,0 +1,26 @@
+<!doctype html>
+<html>
+  <head>
+    <title>User Dashboard</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+  </head>
+  <body>
+    <!-- ✅ CONTENT -->
+    <div class="container">
+      <a href="/logout" class="logout-btn" onclick="return confirmLogout();"
+        >Logout</a
+      >
+      <h2>Welcome to Agricultural Equipment Rental System</h2>
+      <h4>This is the User Dashboard!</h4>
+      <p>
+        Here you can rent or purchase agricultural equipment easily for your
+        needs.
+      </p>
+      <a href="/view"><button>View Equipment</button></a><br /><br />
+      <a href="/my_rentals"><button>My Rentals</button></a>
+    </div>
+  </body>
+</html>
